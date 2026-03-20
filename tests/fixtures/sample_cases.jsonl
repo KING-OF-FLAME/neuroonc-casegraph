@@ -1,0 +1,5 @@
+{"doc_id":"demo:glioma","source":"demo","label":"glioma","title":"Glioblastoma case","text":"Findings: Contrast enhancing frontal lobe mass with vasogenic edema. Impression: Glioblastoma, WHO grade IV, IDH1 wildtype, MGMT methylated. Treatment: Resection followed by temozolomide and radiotherapy."}
+{"doc_id":"demo:meningioma","source":"demo","label":"meningioma","title":"Meningioma case","text":"MRI shows a parasagittal extra-axial mass with dural tail. Pathology confirms atypical meningioma, WHO grade II. The patient underwent craniotomy and resection."}
+{"doc_id":"demo:pituitary","source":"demo","label":"pituitary","title":"Pituitary adenoma case","text":"Sellar region lesion consistent with pituitary macroadenoma. Symptoms include amenorrhea and visual disturbance. The patient underwent transsphenoidal surgery."}
+{"doc_id":"demo:no_tumor","source":"demo","label":"no_tumor","title":"Negative MRI","text":"MRI brain is unremarkable with no intracranial mass and no evidence of tumor. Mild headache only."}
+

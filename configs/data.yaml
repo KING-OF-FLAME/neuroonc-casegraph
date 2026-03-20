@@ -1,0 +1,37 @@
+sources:
+  pubmed:
+    enabled: true
+    retmax: 100
+    email_env: NCBI_EMAIL
+    api_key_env: NCBI_API_KEY
+  pmc:
+    enabled: true
+    retmax: 40
+  clinicaltrials:
+    enabled: true
+    page_size: 25
+  medpix:
+    enabled: true
+    retmax: 25
+label_queries:
+  glioma:
+    - glioma brain tumor pathology report
+    - glioblastoma MRI case report
+    - astrocytoma molecular pathology IDH
+  meningioma:
+    - meningioma pathology report WHO grade
+    - intracranial meningioma case report MRI
+    - atypical meningioma pathology
+  pituitary:
+    - pituitary adenoma pathology report
+    - pituitary macroadenoma MRI case report
+    - pituitary tumor endocrine case report
+  no_tumor:
+    - normal brain MRI radiology report
+    - no intracranial mass MRI report
+    - headache brain MRI unremarkable report
+splits:
+  train: 0.7
+  dev: 0.15
+  test: 0.15
+

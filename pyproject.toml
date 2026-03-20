@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuroonc-casegraph"
+version = "0.1.0"
+description = "Corpus-based neuro-oncology NLP for report parsing, evidence retrieval, and case structuring."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Yash" }
+]
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "datasets>=2.19.0",
+  "evaluate>=0.4.2",
+  "gradio>=5.22.0",
+  "numpy>=1.26.4",
+  "pandas>=2.2.2",
+  "pydantic>=2.7.1",
+  "pyyaml>=6.0.1",
+  "rank-bm25>=0.2.2",
+  "requests>=2.31.0",
+  "scikit-learn>=1.4.2",
+  "torch>=2.3.0",
+  "transformers>=4.41.0",
+  "typer>=0.12.3",
+  "rich>=13.7.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0"
+]
+
+[project.scripts]
+neuroonc-casegraph = "neuroonc_casegraph.cli:app"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

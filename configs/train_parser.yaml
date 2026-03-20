@@ -1,0 +1,31 @@
+task: token_classification
+entity_labels:
+  - diagnosis
+  - subtype
+  - grade
+  - biomarker
+  - anatomic_site
+  - imaging_feature
+  - symptom
+  - treatment
+  - negation
+  - uncertainty
+model:
+  backend: transformer
+  transformer_name: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  max_length: 256
+training:
+  learning_rate: 2.0e-5
+  batch_size: 4
+  epochs: 3
+  gradient_accumulation_steps: 1
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  lr_scheduler_type: linear
+  fp16: false
+data:
+  train_path: data/processed/train.jsonl
+  dev_path: data/processed/dev.jsonl
+output:
+  model_dir: outputs/checkpoints/parser
+  metrics_path: outputs/metrics/parser_metrics.json

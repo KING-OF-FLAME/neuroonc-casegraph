@@ -1,0 +1,10 @@
+bm25:
+  top_k: 5
+dense:
+  enabled: false
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+data:
+  corpus_path: data/processed/evidence.jsonl
+output:
+  index_dir: outputs/checkpoints/retrieval
+

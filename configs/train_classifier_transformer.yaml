@@ -1,0 +1,29 @@
+task: document_classification
+labels:
+  - glioma
+  - meningioma
+  - pituitary
+  - no_tumor
+model:
+  backend: transformer
+  transformer_name: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  max_length: 384
+features:
+  ngram_range: [1, 2]
+  min_df: 1
+training:
+  learning_rate: 1.5e-5
+  batch_size: 4
+  gradient_accumulation_steps: 2
+  epochs: 4
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  lr_scheduler_type: linear
+  fp16: false
+  label_source: query_label
+data:
+  train_path: data/processed/train.jsonl
+  dev_path: data/processed/dev.jsonl
+output:
+  model_dir: outputs/checkpoints/classifier-transformer
+  metrics_path: outputs/metrics/classifier_transformer_metrics.json

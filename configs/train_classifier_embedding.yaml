@@ -1,0 +1,25 @@
+task: document_classification
+labels:
+  - glioma
+  - meningioma
+  - pituitary
+  - no_tumor
+model:
+  backend: embedding_lr
+  embedding_model_name: sentence-transformers/all-MiniLM-L6-v2
+  classifier_backend: linear_svc
+  local_files_only: true
+  max_length: 256
+training:
+  class_weight: balanced
+  embedding_batch_size: 64
+  label_source: query_label
+data:
+  train_path: data/processed/train.jsonl
+  dev_path: data/processed/dev.jsonl
+  filter:
+    clean_only: true
+output:
+  model_dir: outputs/checkpoints/classifier-embedding
+  metrics_path: outputs/metrics/classifier_embedding_metrics.json
+
